@@ -1,0 +1,12 @@
+# ── 실험 실행 (GPU · experiments/) ─────────────────────────────────────────
+# 버전을 고정한다. 개입이 transformers 의 KV 캐시 자료구조를 직접 편집하므로 버전이 바뀌면
+# 같은 실험이 아니라 다른 곳을 건드린 실험이 된다. 실제 실행 환경은 결과 JSON 의 meta 에
+# 남아 있다: 기준 transformers 5.13.1, step1 의 DeepSeek·Llama 만 5.16.1 (생성만 하고 KV 는
+# 편집하지 않는 실험이다).
+torch==2.11.0            # 실제 기록값 2.11.0+cu128, Tesla T4
+transformers==5.13.1
+accelerate==1.14.0
+
+# ── 그림 (scripts/paper_figures.py) ───────────────────────────────────────
+# 수치(scripts/paper_numbers.py)는 표준 라이브러리만 쓴다.
+matplotlib
